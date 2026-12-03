@@ -1,21 +1,55 @@
 title: Enyioma Nwadibia
+
 logo: /assets/images/template/data-analyst-logo.jpg
+
 description: >-
-  Data Analyst with two years of experience using SQL, Excel and Power BI to 
-  transform complex datasets into meaningful business insights. Skilled in data 
-  cleaning, reporting automation, data modelling, dashboard development and performance analysis.
+  Data Analyst with two years of experience in SQL, Excel and Power BI,
+  specialising in data analysis, reporting automation, data modelling
+  and dashboard development.
 
-  I hold an MSc in Artificial Intelligence and Data Science from the University of Hull, with a 
-  particular interest in healthcare analytics, operational performance and data-driven decision-making.
+  MSc Artificial Intelligence and Data Science, University of Hull.
+  Interested in healthcare analytics, operational performance and
+  data-driven decision-making.
 
-# show_downloads: true
-# google_analytics:
 theme: jekyll-theme-minimal
+
+url: "https://enyiomand.github.io"
+baseurl: ""
+
+show_downloads: false
 
 collections:
   projects:
     output: true
     permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: default
+
+
+
+# title: Enyioma Nwadibia
+# logo: /assets/images/template/data-analyst-logo.jpg
+# description: >-
+#   Data Analyst with two years of experience using SQL, Excel and Power BI to 
+#   transform complex datasets into meaningful business insights. Skilled in data 
+#   cleaning, reporting automation, data modelling, dashboard development and performance analysis.
+
+#   I hold an MSc in Artificial Intelligence and Data Science from the University of Hull, with a 
+#   particular interest in healthcare analytics, operational performance and data-driven decision-making.
+
+# # show_downloads: true
+# # google_analytics:
+# theme: jekyll-theme-minimal
+
+# collections:
+#   projects:
+#     output: true
+#     permalink: /projects/:name/
 
 
 # theme: jekyll-theme-chirpy
