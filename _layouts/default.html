@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-GB' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {% seo %}
+
+    <link rel="stylesheet"
+          href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+
+<body>
+
+    <div class="wrapper">
+
+        <!-- Professional profile sidebar -->
+        <header>
+
+            <h1>
+                <a href="{{ '/' | relative_url }}">
+                    {{ site.title }}
+                </a>
+            </h1>
+
+            {% if site.logo %}
+                <img src="{{ site.logo | relative_url }}"
+                     alt="Portfolio logo">
+            {% endif %}
+
+            <p class="profile-description">
+                {{ site.description }}
+            </p>
+
+            <nav class="profile-links"
+                 aria-label="Professional contact links">
+
+                {% if site.github_url and site.github_url != "" %}
+                    <a href="{{ site.github_url }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        GitHub Profile
+                    </a>
+                {% endif %}
+
+                {% if site.linkedin_url and site.linkedin_url != "" %}
+                    <a href="{{ site.linkedin_url }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        LinkedIn Profile
+                    </a>
+                {% endif %}
+
+                {% if site.email and site.email != "" %}
+                    <a href="mailto:{{ site.email }}">
+                        Contact Me
+                    </a>
+                {% endif %}
+
+                {% if site.cv_url and site.cv_url != "" %}
+                    <a class="cv-button"
+                       href="{{ site.cv_url | relative_url }}"
+                       download>
+                        Download CV
+                    </a>
+                {% endif %}
+
+            </nav>
+
+        </header>
+
+        <!-- Main portfolio content -->
+        <section>
+
+            {{ content }}
+
+        </section>
+
+        <!-- Website footer -->
+        <footer>
+
+            <p>
+                &copy; {{ site.time | date: '%Y' }}
+                {{ site.title }} | Data Analytics Portfolio
+            </p>
+
+        </footer>
+
+    </div>
+
+</body>
+</html>
