@@ -18,6 +18,12 @@ baseurl: ""
 
 show_downloads: false
 
+# Professional contact information
+github_url: "https://github.com/enyiomand"
+linkedin_url: ""
+email: ""
+cv_url: "/assets/documents/Enyioma-Nwadibia-CV.pdf"
+
 collections:
   projects:
     output: true
@@ -29,6 +35,7 @@ defaults:
       type: projects
     values:
       layout: default
+
 
 
 

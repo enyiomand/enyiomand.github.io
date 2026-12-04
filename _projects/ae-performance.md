@@ -1,6 +1,48 @@
 ---
 title: "A&E Activity and Four-Hour Performance Dashboard"
 layout: default
+order: 2
+tools: "Microsoft Excel, Power Query, PivotTables, PivotCharts"
+period: "August – September 2026"
+image: "/assets/images/projects/ae-dashboard.png"
+# github_url: "https://github.com/enyiomand/nhs-ae-performance-analysis"
+---
+
+### Project Overview
+
+I developed an interactive Excel dashboard using NHS England provider-level A&E data to evaluate attendance volumes, four-hour performance and admission waiting times across regions and healthcare providers.
+
+Power Query was used to prepare and consolidate the monthly datasets, while PivotTables, PivotCharts and slicers supported interactive performance analysis.
+
+Regional performance rates were calculated from aggregated attendance counts rather than averaging individual provider percentages, ensuring that differences in provider activity were appropriately reflected.
+
+### Key Findings
+
+- **Regional performance:** London recorded the highest four-hour performance and the South West the lowest across both all-department and major A&E services.
+
+- **Major A&E performance:** Four-hour performance was lower in major A&E departments across every region, with gaps ranging from 12.3 to 14.9 percentage points.
+
+- **Provider performance:** University Hospitals Plymouth recorded a major A&E four-hour performance rate 8.3 percentage points below the next-lowest provider displayed, highlighting an area for further investigation.
+
+- **Activity and admission waits:** Four of the five providers with the highest attendance volumes also ranked among the five with the highest counts of admission waits exceeding 12 hours.
+
+### Business Recommendations
+
+The findings support further investigation into regional performance differences, major A&E capacity pressures and prolonged admission waits. Comparing waiting-time rates alongside attendance volumes would provide a more meaningful assessment of relative provider performance.
+
+**Data Source:** NHS England A&E Attendances and Emergency Admissions statistics.
+
+**Note:** The findings relate to the selected two-month reporting period and are not adjusted for differences in provider size, service mix or patient complexity.
+
+[Download the Excel Dashboard]({{ '/project-files/ae-performance/AE-by-provider-B5lUR.xlsx' | relative_url }})
+
+
+
+
+
+<!-- ---
+title: "A&E Activity and Four-Hour Performance Dashboard"
+layout: default
 ---
 
 # Project 1
@@ -25,4 +67,4 @@ layout: default
 
 [Download the dashboard](/project-files/ae-performance/AE-by-provider-B5lUR.xlsx)
 
-![A&E dashboard](/assets/images/projects/ae-dashboard.png)
+![A&E dashboard](/assets/images/projects/ae-dashboard.png) -->

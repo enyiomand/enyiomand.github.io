@@ -1,10 +1,72 @@
-# Data Analytics Project Portfolio
+---
+layout: default
+title: Data Analytics Portfolio
+---
+
+# Data Analytics Portfolio
+
+A selection of projects demonstrating my skills in data analysis, business intelligence, data modelling and operational performance analysis.
+
+## Featured Projects
+
+{% assign sorted_projects = site.projects | sort: "order" %}
+
+{% for project in sorted_projects %}
+
+## {{ project.title }}
+
+**Tools:** {{ project.tools }}
+
+{% if project.period %}
+**Data Period:** {{ project.period }}
+{% endif %}
+
+{% if project.image %}
+![{{ project.title }}]({{ project.image | relative_url }})
+{% endif %}
+
+{{ project.content | markdownify }}
+
+{% if project.github_url %}
+[View Full Project on GitHub →]({{ project.github_url }})
+{% endif %}
+
+---
+
+{% endfor %}
+
+## Technical Skills
+
+| Category | Skills |
+|---|---|
+| Data Analysis | SQL, Excel, DAX |
+| Data Visualisation | Power BI, Excel Dashboards |
+| Data Preparation | Power Query, SSIS, ETL |
+| Database Management | SQL Server, Relational Database Design |
+| Data Modelling | Dimensional Modelling, Fact and Dimension Tables |
+| Business Analytics | KPI Development, Performance Analysis, Operational Reporting |
+
+## Education
+
+**MSc Artificial Intelligence and Data Science**  
+University of Hull, United Kingdom
+
+**BTech Mathematics and Computer Science**  
+Federal University of Technology, Owerri
+
+## Contact
+
+<!-- [GitHub](https://github.com/enyiomand) -->
+
+
+
+<!-- # Data Analytics Project Portfolio
 
 {% for project in site.projects %}
 {{ project.content | markdownify }}
 
 <hr>
-{% endfor %}
+{% endfor %} -->
 
 
 
