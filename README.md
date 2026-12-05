@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Data Analytics Portfolio
+permalink: /
 ---
 
 # Data Analytics Portfolio
