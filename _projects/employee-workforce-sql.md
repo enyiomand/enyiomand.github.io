@@ -1,8 +1,13 @@
 ---
 title: "Employee Workforce and Salary Analysis"
-layout: default
+layout: project
 order: 3
+category: "Workforce Analytics"
 tools: "Microsoft SQL Server, T-SQL"
+summary: >-
+  A relational HR data analysis project using SQL to investigate
+  employee demographics, departmental distribution, organisational
+  structure, employment patterns and salary differences.
 # github_url: "https://github.com/enyiomand/employee-workforce-analysis"
 ---
 

@@ -1,10 +1,16 @@
 ---
 title: "Hospital Operational Efficiency Dashboard"
-layout: default
+layout: project
 order: 1
+category: "Healthcare Analytics"
 tools: "SQL Server, SSIS, Power BI, DAX"
 period: "January 2024 – December 2025"
 image: "/assets/images/projects/hospital-executive-overview.png"
+summary: >-
+  An end-to-end healthcare analytics project examining 2.32 million
+  synthetic operational records across four hospitals, focusing on
+  inpatient capacity, outpatient utilisation, workforce expenditure,
+  operational costs and patient flow.
 # github_url: "https://github.com/enyiomand/hospital-operational-efficiency"
 ---
 

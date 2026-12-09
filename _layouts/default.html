@@ -1,93 +1,288 @@
 <!DOCTYPE html>
 <html lang="{{ site.lang | default: 'en-GB' }}">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
 
     {% seo %}
 
+    <meta name="theme-color" content="#17324D">
+
     <link rel="stylesheet"
           href="{{ '/assets/css/style.css' | relative_url }}">
+
 </head>
 
 <body>
 
-    <div class="wrapper">
+    <!-- Accessibility -->
 
-        <!-- Professional profile sidebar -->
-        <header>
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
 
-            <h1>
-                <a href="{{ '/' | relative_url }}">
+
+    <!-- =====================================
+         Website Navigation
+         ===================================== -->
+
+    <header class="site-header">
+
+        <div class="nav-container">
+
+            <!-- Website identity -->
+
+            <a class="site-brand"
+               href="{{ '/' | relative_url }}">
+
+                <span class="brand-name">
                     {{ site.title }}
+                </span>
+            </a>
+
+
+            <!-- Mobile navigation button -->
+
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="site-navigation">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+
+            <!-- Navigation links -->
+
+            <nav class="site-navigation"
+                 id="site-navigation"
+                 aria-label="Main navigation">
+
+                <a href="{{ '/' | relative_url }}">
+                    Home
                 </a>
-            </h1>
 
-            {% if site.logo %}
-                <img src="{{ site.logo | relative_url }}"
-                     alt="Portfolio logo">
-            {% endif %}
+                <a href="{{ '/' | relative_url }}#projects">
+                    Projects
+                </a>
 
-            <p class="profile-description">
-                {{ site.description }}
-            </p>
+                <a href="{{ '/' | relative_url }}#skills">
+                    Skills
+                </a>
 
-            <nav class="profile-links"
-                 aria-label="Professional contact links">
+                <a href="{{ '/' | relative_url }}#education">
+                    Education
+                </a>
 
-                {% if site.github_url and site.github_url != "" %}
-                    <a href="{{ site.github_url }}"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        GitHub Profile
-                    </a>
-                {% endif %}
-
-                {% if site.linkedin_url and site.linkedin_url != "" %}
-                    <a href="{{ site.linkedin_url }}"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        LinkedIn Profile
-                    </a>
-                {% endif %}
-
-                {% if site.email and site.email != "" %}
-                    <a href="mailto:{{ site.email }}">
-                        Contact Me
-                    </a>
-                {% endif %}
-
-                {% if site.cv_url and site.cv_url != "" %}
-                    <a class="cv-button"
-                       href="{{ site.cv_url | relative_url }}"
-                       download>
-                        Download CV
-                    </a>
-                {% endif %}
+                <a href="{{ '/' | relative_url }}#contact">
+                    Contact
+                </a>
 
             </nav>
 
-        </header>
+        </div>
 
-        <!-- Main portfolio content -->
-        <section>
+    </header>
+
+
+    <!-- =====================================
+         Main Website Content
+         ===================================== -->
+
+    <main class="site-main" id="main-content">
+
+        <div class="content-container">
 
             {{ content }}
 
-        </section>
+        </div>
 
-        <!-- Website footer -->
-        <footer>
+    </main>
+
+
+    <!-- =====================================
+         Website Footer
+         ===================================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-identity">
+
+                <p class="footer-name">
+                    {{ site.title }}
+                </p>
+
+                <p class="footer-description">
+                    Data Analytics | Business Intelligence
+                </p>
+
+            </div>
+
+
+            <!-- Professional links -->
+
+            <div class="footer-links">
+
+                {% if site.github_url and site.github_url != "" %}
+
+                <a href="{{ site.github_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub
+                </a>
+
+                {% endif %}
+
+
+                {% if site.linkedin_url and site.linkedin_url != "" %}
+
+                <a href="{{ site.linkedin_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    LinkedIn
+                </a>
+
+                {% endif %}
+
+
+                {% if site.email and site.email != "" %}
+
+                <a href="mailto:{{ site.email }}">
+                    Email
+                </a>
+
+                {% endif %}
+
+
+                {% if site.cv_url and site.cv_url != "" %}
+
+                <a href="{{ site.cv_url | relative_url }}"
+                   download>
+                    Download CV
+                </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Copyright -->
+
+        <div class="footer-bottom">
 
             <p>
                 &copy; {{ site.time | date: '%Y' }}
-                {{ site.title }} | Data Analytics Portfolio
+                {{ site.title }}. All rights reserved.
             </p>
 
-        </footer>
+            <a href="#main-content" class="back-to-top">
+                Back to top &uarr;
+            </a>
 
-    </div>
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================
+         Mobile Navigation Script
+         ===================================== -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const menuToggle = document.getElementById("menu-toggle");
+
+            const navigation = document.getElementById("site-navigation");
+
+            if (!menuToggle || !navigation) {
+                return;
+            }
+
+            function setMenuState(isOpen) {
+
+                navigation.classList.toggle("is-open", isOpen);
+
+                menuToggle.classList.toggle("is-active", isOpen);
+
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    String(isOpen)
+                );
+
+                menuToggle.setAttribute(
+                    "aria-label",
+                    isOpen
+                        ? "Close navigation menu"
+                        : "Open navigation menu"
+                );
+
+            }
+
+            menuToggle.addEventListener("click", function () {
+
+                const isOpen =
+                    menuToggle.getAttribute("aria-expanded") === "true";
+
+                setMenuState(!isOpen);
+
+            });
+
+            navigation.querySelectorAll("a").forEach(function (link) {
+
+                link.addEventListener("click", function () {
+
+                    setMenuState(false);
+
+                });
+
+            });
+
+            document.addEventListener("keydown", function (event) {
+
+                if (
+                    event.key === "Escape" &&
+                    menuToggle.getAttribute("aria-expanded") === "true"
+                ) {
+
+                    setMenuState(false);
+
+                    menuToggle.focus();
+
+                }
+
+            });
+
+            window.addEventListener("resize", function () {
+
+                if (window.innerWidth > 768) {
+
+                    setMenuState(false);
+
+                }
+
+            });
+
+        });
+
+    </script>
 
 </body>
+
 </html>

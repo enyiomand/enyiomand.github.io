@@ -1,78 +1,108 @@
-title: Enyioma Nwadibia
+# ==========================================
+# WEBSITE IDENTITY
+# ==========================================
 
-logo: /assets/images/template/data-analyst-logo.jpg
+title: Enyioma Nwadibia
 
 description: >-
   Data Analyst with two years of experience in SQL, Excel and Power BI,
   specialising in data analysis, reporting automation, data modelling
-  and dashboard development.
-
-  MSc Artificial Intelligence and Data Science, University of Hull.
-  Interested in healthcare analytics, operational performance and
-  data-driven decision-making.
-
-theme: jekyll-theme-minimal
+  and dashboard development. MSc Artificial Intelligence and Data Science,
+  University of Hull, with an interest in healthcare analytics,
+  operational performance and data-driven decision-making.
 
 url: "https://enyiomand.github.io"
 baseurl: ""
+lang: en-GB
+
+logo: "/assets/images/template/data-analyst-logo.jpg"
+
+
+# ==========================================
+# PROFESSIONAL CONTACT INFORMATION
+# ==========================================
+
+github_url: "https://github.com/enyiomand"
+
+linkedin_url: ""
+
+email: ""
+
+cv_url: "/assets/documents/Enyioma_Nwadibia_CV.pdf"
+
+
+# ==========================================
+# THEME CONFIGURATION
+# ==========================================
+
+theme: jekyll-theme-minimal
 
 show_downloads: false
 
-# Professional contact information
-github_url: "https://github.com/enyiomand"
-linkedin_url: ""
-email: ""
-cv_url: "/assets/documents/Enyioma-Nwadibia-CV.pdf"
+
+# ==========================================
+# JEKYLL PLUGINS
+# ==========================================
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+
+# ==========================================
+# PROJECT COLLECTION
+# ==========================================
 
 collections:
   projects:
     output: true
     permalink: /projects/:name/
 
+
+# ==========================================
+# DEFAULT PAGE LAYOUTS
+# ==========================================
+
 defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
   - scope:
       path: ""
       type: projects
     values:
-      layout: default
+      layout: project
 
 
+# ==========================================
+# MARKDOWN CONFIGURATION
+# ==========================================
+
+markdown: kramdown
+
+kramdown:
+  input: GFM
+
+highlighter: rouge
 
 
-# title: Enyioma Nwadibia
-# logo: /assets/images/template/data-analyst-logo.jpg
-# description: >-
-#   Data Analyst with two years of experience using SQL, Excel and Power BI to 
-#   transform complex datasets into meaningful business insights. Skilled in data 
-#   cleaning, reporting automation, data modelling, dashboard development and performance analysis.
+# ==========================================
+# SASS CONFIGURATION
+# ==========================================
 
-#   I hold an MSc in Artificial Intelligence and Data Science from the University of Hull, with a 
-#   particular interest in healthcare analytics, operational performance and data-driven decision-making.
-
-# # show_downloads: true
-# # google_analytics:
-# theme: jekyll-theme-minimal
-
-# collections:
-#   projects:
-#     output: true
-#     permalink: /projects/:name/
+sass:
+  style: compressed
 
 
-# theme: jekyll-theme-chirpy
+# ==========================================
+# FILES EXCLUDED FROM WEBSITE BUILD
+# ==========================================
 
-# title: Enyioma Nwadibia
-# tagline: Data Analyst
-# description: >-
-#   A data analyst with 2 years' experience in Excel for reporting and automation,
-#   SQL for data manipulation and exploration, and Power BI for data visualisation.
-
-# url: "https://enyiomand.github.io"
-# baseurl: ""
-
-# github:
-#   username: enyiomand
-
-# theme_mode:
-
-# avatar: /assets/img/data-analyst-logo.jpg
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - .vscode

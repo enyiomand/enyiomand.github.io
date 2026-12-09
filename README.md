@@ -4,108 +4,343 @@ title: Data Analytics Portfolio
 permalink: /
 ---
 
-# Data Analytics Portfolio
+<!-- Professional Introduction -->
 
-A selection of projects demonstrating my skills in data analysis, business intelligence, data modelling and operational performance analysis.
+<div class="hero" id="home">
 
-## Featured Projects
+    <div class="hero-content">
 
-{% assign sorted_projects = site.projects | sort: "order" %}
+        <span class="eyebrow">
+            DATA ANALYST | BUSINESS INTELLIGENCE
+        </span>
 
-{% for project in sorted_projects %}
+        <h1>Turning data into meaningful business insights.</h1>
 
-## {{ project.title }}
+        <p class="hero-description">
+            Data Analyst with two years of experience in SQL, Excel
+            and Power BI, with an interest in healthcare analytics,
+            operational performance and data-driven decision-making.
+        </p>
 
-**Tools:** {{ project.tools }}
+        <p class="hero-description">
+            Data Analyst with two years of experience in SQL, Excel
+            and Power BI, with an interest in healthcare analytics,
+            operational performance and data-driven decision-making.
+        </p>
 
-{% if project.period %}
-**Data Period:** {{ project.period }}
-{% endif %}
+        <div class="hero-actions">
 
-{% if project.image %}
-![{{ project.title }}]({{ project.image | relative_url }})
-{% endif %}
+            <a href="#projects" class="btn btn-primary">
+                Explore Projects
+            </a>
 
-{{ project.content | markdownify }}
+            {% if site.cv_url and site.cv_url != "" %}
+            <a href="{{ site.cv_url | relative_url }}"
+               class="btn btn-outline" download>
+                Download CV
+            </a>
+            {% endif %}
 
-{% if project.github_url %}
-[View Full Project on GitHub →]({{ project.github_url }})
-{% endif %}
+        </div>
 
----
+    </div>
 
-{% endfor %}
+    <div class="hero-visual">
+        {% if site.logo %}
+        <img src="{{ site.logo | relative_url }}"
+             alt="Data analytics portfolio">
+        {% endif %}
+    </div>
 
-## Technical Skills
+</div>
 
-| Category | Skills |
-|---|---|
-| Data Analysis | SQL, Excel, DAX |
-| Data Visualisation | Power BI, Excel Dashboards |
-| Data Preparation | Power Query, SSIS, ETL |
-| Database Management | SQL Server, Relational Database Design |
-| Data Modelling | Dimensional Modelling, Fact and Dimension Tables |
-| Business Analytics | KPI Development, Performance Analysis, Operational Reporting |
+<!-- Core Technical Skills -->
 
-## Education
+<div class="core-skills">
 
-**MSc Artificial Intelligence and Data Science**  
-University of Hull, United Kingdom
+    <span class="skill-tag">SQL Server</span>
+    <span class="skill-tag">Power BI</span>
+    <span class="skill-tag">Microsoft Excel</span>
+    <span class="skill-tag">SSIS / ETL</span>
+    <span class="skill-tag">DAX</span>
+    <span class="skill-tag">Power Query</span>
 
-**BTech Mathematics and Computer Science**  
-Federal University of Technology, Owerri
+</div>
 
-## Contact
+<!-- Featured Projects -->
 
-<!-- [GitHub](https://github.com/enyiomand) -->
+<section class="portfolio-section" id="projects">
 
+    <div class="section-heading">
 
+        <span class="eyebrow">PORTFOLIO</span>
 
-<!-- # Data Analytics Project Portfolio
+        <h2>Featured Projects</h2>
 
-{% for project in site.projects %}
-{{ project.content | markdownify }}
+        <p>
+            Selected projects demonstrating my skills in data analysis,
+            business intelligence, data modelling and operational
+            performance analysis.
+        </p>
 
-<hr>
-{% endfor %} -->
+    </div>
 
+    <div class="project-grid">
 
+        {% assign sorted_projects = site.projects | sort: "order" %}
 
-<!-- # Data Analytics Project Portfolio
+        {% for project in sorted_projects %}
 
-# Project 1
+        <article class="project-card{% unless project.image %} project-card-compact{% endunless %}">
 
-**Title:** A&E Activity and Four-Hour Performance Dashboard — England, August–September 2026
+            <a href="{{ project.url | relative_url }}"
+               class="project-image-link">
 
-**Tools Used:** Microsoft Excel (Power Query Editor, structured tables, PivotTables, PivotCharts, formulas and slicers)
+                {% if project.image %}
 
-**Project Description:** I developed an interactive dashboard using NHS England provider-level A&E data for August and September 2026. I prepared the data in a provider-by-month table and used PivotTables and PivotCharts to compare attendance volumes, four-hour performance and admission waits across regions and providers. The month and region slicers allow users to explore different selections. Regional performance rates are calculated from summed attendance counts, rather than by averaging provider percentages.
+                <img class="project-image"
+                     src="{{ project.image | relative_url }}"
+                     alt="{{ project.title }}"
+                     loading="lazy">
 
-**Key findings:**
+                {% else %}
 
-- **Regional performance follows a consistent pattern:** London ranks highest and the South West lowest for both all-department and major A&E four-hour performance. This suggests that the regional differences are not limited to one department type.
+                <div class="project-placeholder">
+                    <span>SQL</span>
+                    <small>Data Analysis</small>
+                </div>
 
-- **Major A&E performance is lower in every region:** The gap between major A&E and all-department performance ranges from 12.3 to 14.9 percentage points. The widest gap is in the South West, indicating that the difference is not just a national average effect.
+                {% endif %}
 
-- **One provider stands out among the lowest performers:** University Hospitals Plymouth’s major A&E four-hour rate is 8.3 percentage points below the next-lowest provider shown. This flags a result for further investigation; the dashboard alone cannot explain its cause.
+            </a>
 
-- **High activity and high wait counts overlap:** Four of the five providers with the highest attendance volumes also appear among the five with the most admission waits over 12 hours. These are absolute counts, so comparing wait rates against provider activity would be needed to assess relative burden.
+            <div class="project-card-content">
 
-**Dashboard Overview:** KPI cards summarize overall activity, four-hour performance and waits over 12 hours. Regional bar charts compare all-department and major A&E performance, while a doughnut chart shows the regional share of attendances. Provider charts highlight the highest attendance volumes, the lowest major A&E four-hour rates and the largest counts of admission waits over 12 hours. Month and region slicers let users filter the dashboard. The results describe the selected two-month period and are not adjusted for differences in provider size, service mix or patient complexity.
+                {% if project.category %}
+                <span class="project-category">
+                    {{ project.category }}
+                </span>
+                {% endif %}
 
-[A & E Dashboard File](AE-by-provider-B5lUR.xlsx)
+                <h3>
+                    <a href="{{ project.url | relative_url }}">
+                        {{ project.title }}
+                    </a>
+                </h3>
 
+                <p class="project-tools">
+                    {{ project.tools }}
+                </p>
 
-![A & E Dashboard](a&e_dashboard.png)
+                {% if project.period %}
+                <p class="project-period">
+                    {{ project.period }}
+                </p>
+                {% endif %}
 
+                <p class="project-summary">
 
+                    {% if project.summary %}
 
-# Project 2
+                        {{ project.summary }}
 
-**Title:** [Employee Workforce and Salary Analysis with SQL](./employee_db.sql)
+                    {% else %}
 
-**Tools Used:** Microsoft SQL Server, including joins, aggregate functions, filters, string and date functions, a CTE and window functions.
+                        {{ project.content | markdownify | strip_html | strip | truncatewords: 35 }}
 
-**Project Description:** This project uses Microsoft SQL Server to explore a relational HR dataset containing employee records and position details. I joined the tables by employee ID and wrote queries to answer practical workforce questions, including how employees are distributed across departments and gender groups, which employees hold managerial roles, and how salaries vary across the records. The queries use filtering, aggregation, sorting, string functions and ranking to make the data easier to examine and report which shows how SQL can help organise employee information and support routine HR analysis.
+                    {% endif %}
 
-**Key findings:** Joining the employee and position tables by employee ID brings department, demographic, role and salary details into one view. The department and gender summaries, with the selected date-of-birth range, provide ways to examine how employees are represented across groups. The role and joining-date queries add context about job positions and employment records, while the salary filters and rankings help review both a chosen pay band and the extremes of the salary range. These queries show how the dataset can support a closer look at workforce structure and compensation. -->
+                </p>
+
+                <div class="project-actions">
+
+                    <a href="{{ project.url | relative_url }}"
+                       class="project-link">
+                        Explore Project &rarr;
+                    </a>
+
+                    {% if project.github_url and project.github_url != "" %}
+
+                    <a href="{{ project.github_url }}"
+                       class="repository-link"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        GitHub
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- Technical Expertise -->
+
+<section class="portfolio-section" id="skills">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">CAPABILITIES</span>
+
+        <h2>Technical Expertise</h2>
+
+        <p>
+            Technical and analytical skills used to transform raw
+            data into actionable business information.
+        </p>
+
+    </div>
+
+    <div class="expertise-grid">
+
+        <div class="expertise-card">
+            <h3>Data Analysis</h3>
+            <p>SQL, Microsoft Excel, DAX, exploratory data analysis
+               and performance measurement.</p>
+        </div>
+
+        <div class="expertise-card">
+            <h3>Business Intelligence</h3>
+            <p>Power BI, interactive dashboards, KPI development
+               and business performance reporting.</p>
+        </div>
+
+        <div class="expertise-card">
+            <h3>Data Preparation</h3>
+            <p>Power Query, SSIS, ETL processes, data cleaning,
+               transformation and validation.</p>
+        </div>
+
+        <div class="expertise-card">
+            <h3>Database Management</h3>
+            <p>SQL Server, relational database design, SQL views
+               and data integrity.</p>
+        </div>
+
+        <div class="expertise-card">
+            <h3>Data Modelling</h3>
+            <p>Dimensional modelling, fact and dimension tables,
+               relationships and analytical data models.</p>
+        </div>
+
+        <div class="expertise-card">
+            <h3>Business Analytics</h3>
+            <p>Operational efficiency, resource utilisation,
+               business problem-solving and decision support.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Education -->
+
+<section class="portfolio-section" id="education">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">ACADEMIC BACKGROUND</span>
+
+        <h2>Education</h2>
+
+    </div>
+
+    <div class="education-grid">
+
+        <div class="education-card">
+
+            <span class="qualification">MASTER'S DEGREE</span>
+
+            <h3>MSc Artificial Intelligence and Data Science</h3>
+
+            <p>University of Hull, United Kingdom</p>
+
+            <span class="education-period">2024 – 2025</span>
+
+        </div>
+
+        <div class="education-card">
+
+            <span class="qualification">BACHELOR'S DEGREE</span>
+
+            <h3>BTech Mathematics and Computer Science</h3>
+
+            <p>Federal University of Technology, Owerri, Nigeria</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Professional Contact -->
+
+<section class="portfolio-section contact-section" id="contact">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">GET IN TOUCH</span>
+
+        <h2>Contact</h2>
+
+        <p>
+            I welcome opportunities to discuss data analytics,
+            business intelligence and healthcare analytics projects.
+        </p>
+
+    </div>
+
+    <div class="contact-links">
+
+        {% if site.github_url and site.github_url != "" %}
+
+        <a href="{{ site.github_url }}"
+           class="btn btn-outline"
+           target="_blank"
+           rel="noopener noreferrer">
+            GitHub
+        </a>
+
+        {% endif %}
+
+        {% if site.linkedin_url and site.linkedin_url != "" %}
+
+        <a href="{{ site.linkedin_url }}"
+           class="btn btn-outline"
+           target="_blank"
+           rel="noopener noreferrer">
+            LinkedIn
+        </a>
+
+        {% endif %}
+
+        {% if site.email and site.email != "" %}
+
+        <a href="mailto:{{ site.email }}"
+           class="btn btn-outline">
+            Email Me
+        </a>
+
+        {% endif %}
+
+        {% if site.cv_url and site.cv_url != "" %}
+
+        <a href="{{ site.cv_url | relative_url }}"
+           class="btn btn-primary"
+           download>
+            Download CV
+        </a>
+
+        {% endif %}
+
+    </div>
+
+</section>

@@ -1,0 +1,289 @@
+---
+layout: default
+---
+
+<article class="project-detail">
+
+    <!-- Back to Projects -->
+
+    <div class="project-breadcrumb">
+
+        <a href="{{ '/' | relative_url }}#projects">
+            &larr; Back to Projects
+        </a>
+
+    </div>
+
+
+    <!-- =====================================
+         Project Header
+         ===================================== -->
+
+    <header class="project-detail-header">
+
+        {% if page.category %}
+
+        <span class="eyebrow">
+            {{ page.category }}
+        </span>
+
+        {% endif %}
+
+
+        <h1>{{ page.title }}</h1>
+
+
+        {% if page.summary %}
+
+        <p class="project-detail-summary">
+            {{ page.summary }}
+        </p>
+
+        {% endif %}
+
+
+        <!-- Project Metadata -->
+
+        <div class="project-metadata">
+
+            {% if page.tools %}
+
+            <div class="metadata-item">
+
+                <span class="metadata-label">
+                    Tools &amp; Technologies
+                </span>
+
+                <span class="metadata-value">
+                    {{ page.tools }}
+                </span>
+
+            </div>
+
+            {% endif %}
+
+
+            {% if page.period %}
+
+            <div class="metadata-item">
+
+                <span class="metadata-label">
+                    Data Period
+                </span>
+
+                <span class="metadata-value">
+                    {{ page.period }}
+                </span>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- GitHub Repository -->
+
+        {% if page.github_url and page.github_url != "" %}
+
+        <div class="project-header-actions">
+
+            <a href="{{ page.github_url }}"
+               class="btn btn-primary"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                View Full Project on GitHub &rarr;
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </header>
+
+
+    <!-- =====================================
+         Project Dashboard Image
+         ===================================== -->
+
+    {% if page.image %}
+
+    <figure class="project-dashboard">
+
+        <a href="{{ page.image | relative_url }}"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <img src="{{ page.image | relative_url }}"
+                 alt="{{ page.title }} dashboard preview">
+
+        </a>
+
+        <figcaption>
+
+            Dashboard preview — click the image to view
+            it at full size.
+
+        </figcaption>
+
+    </figure>
+
+    {% endif %}
+
+
+    <!-- =====================================
+         Main Project Content
+         ===================================== -->
+
+    <div class="project-detail-content">
+
+        {{ content }}
+
+    </div>
+
+
+    <!-- =====================================
+         Project Resources
+         ===================================== -->
+
+    {% if page.github_url and page.github_url != "" %}
+
+    <section class="project-resources">
+
+        <h2>Project Resources</h2>
+
+        <p>
+            Explore the complete project documentation,
+            technical implementation and supporting materials
+            in the GitHub repository.
+        </p>
+
+        <div class="resource-actions">
+
+            <a href="{{ page.github_url }}"
+               class="btn btn-primary"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Explore GitHub Repository &rarr;
+
+            </a>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- =====================================
+         Previous and Next Project Navigation
+         ===================================== -->
+
+    {% assign sorted_projects = site.projects | sort: "order" %}
+
+    {% assign previous_project = nil %}
+    {% assign next_project = nil %}
+
+    {% for project in sorted_projects %}
+
+        {% if project.url == page.url %}
+
+            {% unless forloop.first %}
+
+                {% assign previous_index = forloop.index0 | minus: 1 %}
+                {% assign previous_project = sorted_projects[previous_index] %}
+
+            {% endunless %}
+
+            {% unless forloop.last %}
+
+                {% assign next_index = forloop.index0 | plus: 1 %}
+                {% assign next_project = sorted_projects[next_index] %}
+
+            {% endunless %}
+
+            {% break %}
+
+        {% endif %}
+
+    {% endfor %}
+
+
+    <nav class="project-pagination"
+         aria-label="Project navigation">
+
+        <div class="pagination-previous">
+
+            {% if previous_project %}
+
+            <a href="{{ previous_project.url | relative_url }}">
+
+                <span class="pagination-label">
+                    &larr; Previous Project
+                </span>
+
+                <span class="pagination-title">
+                    {{ previous_project.title }}
+                </span>
+
+            </a>
+
+            {% else %}
+
+            <a href="{{ '/' | relative_url }}#projects">
+
+                <span class="pagination-label">
+                    &larr; All Projects
+                </span>
+
+                <span class="pagination-title">
+                    Return to Portfolio
+                </span>
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="pagination-next">
+
+            {% if next_project %}
+
+            <a href="{{ next_project.url | relative_url }}">
+
+                <span class="pagination-label">
+                    Next Project &rarr;
+                </span>
+
+                <span class="pagination-title">
+                    {{ next_project.title }}
+                </span>
+
+            </a>
+
+            {% else %}
+
+            <a href="{{ '/' | relative_url }}#projects">
+
+                <span class="pagination-label">
+                    Portfolio &rarr;
+                </span>
+
+                <span class="pagination-title">
+                    View All Projects
+                </span>
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+</article>

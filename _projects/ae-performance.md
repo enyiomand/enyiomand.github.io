@@ -1,10 +1,15 @@
 ---
 title: "A&E Activity and Four-Hour Performance Dashboard"
-layout: default
+layout: project
 order: 2
+category: "Healthcare Analytics"
 tools: "Microsoft Excel, Power Query, PivotTables, PivotCharts"
 period: "August – September 2026"
 image: "/assets/images/projects/ae-dashboard.png"
+summary: >-
+  An interactive Excel dashboard using NHS England provider-level data
+  to examine A&E attendance volumes, four-hour performance, regional
+  disparities and prolonged admission waits across healthcare providers.
 # github_url: "https://github.com/enyiomand/nhs-ae-performance-analysis"
 ---
 
