@@ -22,12 +22,6 @@ permalink: /
             operational performance and data-driven decision-making.
         </p>
 
-        <p class="hero-description">
-            Data Analyst with two years of experience in SQL, Excel
-            and Power BI, with an interest in healthcare analytics,
-            operational performance and data-driven decision-making.
-        </p>
-
         <div class="hero-actions">
 
             <a href="#projects" class="btn btn-primary">
